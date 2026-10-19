@@ -10,6 +10,9 @@
  */
 
 #define _DEFAULT_SOURCE
+#ifdef __APPLE__
+#define _DARWIN_C_SOURCE
+#endif
 #define _POSIX_C_SOURCE 200809L
 
 #include		<ctype.h>
@@ -288,7 +291,7 @@ System(int flag, const char *cmd)
 static void
 OpenNamedDev(const char *name)
 {
-	Terminal = open(name, O_RDWR | O_NONBLOCK);
+	Terminal = open(name, O_RDWR | O_NOCTTY | O_NONBLOCK);
 	if (Terminal < 0)
 		return;
 
